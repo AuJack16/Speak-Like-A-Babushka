@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Russo ogni giorno</title>
+<meta name="description" content="Il russo dal livello A2 in su, 15 minuti al giorno, con frasi di vita quotidiana, letture e grammatica.">
+<meta name="theme-color" content="#1d4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Sezioni">
+  <a href="#oggi">Oggi</a><a href="#letture">Letture</a><a href="#grammatica">Grammatica</a><a href="#cultura">Cultura</a><a href="#altro">Altro</a>
+</nav>
+<main id="app"><p style="padding:24px">Carico le lezioni…</p></main>
+<script>
+// la lingua scelta decide quale coppia di file si carica
+(function(){var l,d=document;try{l=localStorage.getItem('russo-ogni-giorno-lingua')}catch(e){}
+if(!l&&/^lingua-/.test(window.name))l=window.name.slice(7);
+var en=l==='en';d.documentElement.lang=en?'en':'it';
+if(en){d.title='Russian Every Day';d.getElementById('nav').setAttribute('aria-label','Sections');
+['Today','Readings','Grammar','Culture','More'].forEach(function(t,i){d.querySelectorAll('#nav a')[i].textContent=t});
+d.querySelector('#app p').textContent='Loading the lessons…';
+d.querySelector('meta[name=description]').content='Russian from level A2 up, 15 minutes a day, with everyday sentences, readings and grammar.'}
+(en?['data-en.js','app-en.js']:['data.js','app.js']).forEach(function(f){var s=d.createElement('script');s.src=f;s.async=false;d.body.appendChild(s)})})();
+</script>
+</body>
+</html>
